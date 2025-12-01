@@ -20,7 +20,7 @@
   - The bugs you found (what's wrong and why)
   - The fixes you implemented
 
-  ADD YOUR LOOM LINK HERE: __________
+  ADD YOUR LOOM LINK HERE: https://www.loom.com/share/2dbb7da8e67b49e090190ec24a387493?sid=14282af5-7a2a-470f-bb5f-97a53a81df52
 */
 
 const players = [
@@ -31,8 +31,8 @@ const players = [
 ];
 
 const increaseScore = (name) => {
-  for (let i = 0; i <= players.length; i++) {
-    if (players[i].name = name) {
+  for (let i = 0; i < players.length; i++) { // for-loop made it so that the code did'nt run
+    if (players[i].name === name) { // equal sign is not strit
       players[i].score += 1;
     }
   }
@@ -46,16 +46,16 @@ const decreaseScore = (name) => {
   }
 }
 
-const resetAllScores = () => {
-  for (let i = 0; i < players.length; i++) {
-    let player = players[i];
-    resetSingleScore(player);
-  }
+const resetSingleScore = (player) => {
+  player.score = 0; // Needs to include player
 }
 
-const resetSingleScore = (player) => {
-  score = 0;
-}
+const resetAllScores = () => {
+  for (let i = 0; i < players.length; i++) {
+    const player = players[i];
+    resetSingleScore(player); // trying to use code out of order
+  }
+};
 
 const getTopScorer = () => {
   let maxScore = -Infinity;

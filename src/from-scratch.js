@@ -14,7 +14,19 @@
 // ============================================
 
 const petJudger = (petBreed, petName) => {
-  // Your code here
+  if (typeof petBreed !== 'string' || typeof petName !== 'string') {
+    console.log('Missing information. Please provide a valid pet.')
+  } else if (petBreed === 'dog') {
+    console.log(`I love dogs! ${petName} is so cute!`)
+  } else if (petBreed === 'cat') {
+    console.log(`I love cats! ${petName} is so cute!`)
+  } else if (petBreed === 'turtle') {
+    console.log(`Who doesn't love a good turtle? ${petName} is the tops.`)
+  } else if (petBreed === 'snake') {
+    console.log(`Not a fan, please take ${petName} and leave.`)
+  } else {
+    console.log(`What an...interesting pet.`)
+  }
 };
 
 // ============================================
@@ -22,7 +34,11 @@ const petJudger = (petBreed, petName) => {
 // ============================================
 
 const loopFromOneUpToAnother = (firstNum, secondNum) => {
-  // Your code here
+  for (let i = firstNum; i < secondNum; i++) {
+    if (i < secondNum) {
+      console.log(i)
+    }
+  }
 };
 
 // ============================================
@@ -30,7 +46,14 @@ const loopFromOneUpToAnother = (firstNum, secondNum) => {
 // ============================================
 
 const shoutEveryLetterForLoop = (str) => {
-  // Your code here
+  const array = str.split('')
+  let upper
+  for (let i = 0; i < array.length; i++) { // Made it so there no space being log
+    if (!(str.charAt(i) === str.charAt(i).toLowerCase() && str.charAt(i) === str.charAt(i).toUpperCase())) {
+      upper = array[i].toUpperCase()
+      console.log(`${upper}!`)
+    }
+  }
 };
 
 // ============================================
@@ -38,7 +61,17 @@ const shoutEveryLetterForLoop = (str) => {
 // ============================================
 
 const letterCaseCounts = (str) => {
-  // Your code here
+  const tally = { lowercase: 0, uppercase: 0, neither: 0 };
+  for (let i = 0; i < str.length; i++) { //rearrange if statement
+    if (str.charAt(i) === str.charAt(i).toLowerCase() && str.charAt(i) === str.charAt(i).toUpperCase()) {
+      tally.neither++
+    } else if (str.charAt(i) === str.charAt(i).toUpperCase()) {
+      tally.uppercase++
+    } else if (str.charAt(i) === str.charAt(i).toLowerCase()) {
+      tally.lowercase++
+    }
+  }
+  return tally
 };
 
 // ============================================
@@ -46,7 +79,14 @@ const letterCaseCounts = (str) => {
 // ============================================
 
 const getNamesOfGreedyGnomes = (gnomes) => {
-  // Your code here
+  const greedy = []
+  for (let i = 0; i < gnomes.length; i++) {
+    const number = gnomes[i].stolenDecorations
+    if (number.length > 1) {
+      greedy.push(gnomes[i].name)
+    }
+  }
+  return greedy
 };
 
 // ============================================
